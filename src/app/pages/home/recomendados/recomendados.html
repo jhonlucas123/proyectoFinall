@@ -1,0 +1,40 @@
+<div class="recomendados-section">
+  <h2 class="section-title">Recomendados</h2>
+  
+  <div class="carousel-wrapper">
+    
+    <button class="nav-arrow prev" (click)="scroll(-1)">&#10094;</button>
+
+    <div class="carousel-container">
+      <ul class="carousel" #carouselList>
+        <p *ngIf="animes.length === 0" style="color: white">Cargando o sin datos...</p>
+
+        <li *ngFor="let anime of animes">
+          
+          <div class="image-container">
+            
+            <button class="add-btn" 
+                    (click)="toggleList(anime)"
+                    [class.added]="isInList(anime.mal_id)"
+                    title="Añadir a mi lista">
+              {{ isInList(anime.mal_id) ? '✓' : '+' }}
+            </button>
+
+            <a [routerLink]="['/detalle', anime.mal_id]">
+              <img [src]="anime.images.jpg.image_url" [alt]="anime.title">
+            </a>
+
+          </div>
+
+          <a [routerLink]="['/detalle', anime.mal_id]">
+            <h3>{{ anime.title }}</h3>
+          </a>
+
+        </li>
+      </ul>
+    </div>
+
+    <button class="nav-arrow next" (click)="scroll(1)">&#10095;</button>
+
+  </div>
+</div>

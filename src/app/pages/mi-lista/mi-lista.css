@@ -1,0 +1,178 @@
+/* CONTENEDOR PRINCIPAL */
+.milista-container {
+  min-height: 100vh; /* Ocupa al menos toda la pantalla */
+  background-color: #0a0a0a;
+  padding: 20px 20px 40px 20px;
+  color: white;
+}
+
+/* TÍTULO */
+.page-title {
+  /* Tipografía */
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  
+  /* Posicionamiento */
+  margin-top: 0;
+  margin-bottom: 40px;
+  padding-left: 0;
+  border-left: none;
+  
+  /* DEGRADADO (Amarillo a un gris muy claro, menos deslumbrante) */
+  background: linear-gradient(90deg, #fbbf24 0%, #e5e5e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  /* CAMBIO: Eliminamos el 'text-shadow' para quitar el resplandor */
+  text-shadow: none;
+  
+  position: relative;
+  display: inline-block;
+}
+
+/* Línea decorativa debajo (también sin brillo) */
+.page-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 60px;
+  height: 4px;
+  background-color: #fbbf24;
+  border-radius: 2px;
+  /* Eliminamos también la sombra de la línea */
+  box-shadow: none;
+}
+/* ESTADO VACÍO */
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  opacity: 0.7;
+}
+
+.empty-state p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn-explore {
+  background-color: #fbbf24;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-explore:hover {
+  background-color: #fff;
+}
+
+/* GRID (REJILLA) RESPONSIVA */
+.anime-grid {
+  display: grid;
+  /* Crea columnas automáticas de mínimo 200px */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  gap: 30px;
+}
+
+/* TARJETA */
+.anime-card {
+  background: transparent;
+  transition: transform 0.3s ease;
+}
+
+.anime-card:hover {
+  transform: translateY(-5px);
+}
+
+/* IMAGEN Y WRAPPER */
+.image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+/* BOTÓN ELIMINAR (X) */
+.btn-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(220, 38, 38, 0.8); /* Rojo semitransparente */
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-remove:hover {
+  background-color: rgb(220, 38, 38); /* Rojo sólido */
+  transform: scale(1.1);
+}
+
+/* OVERLAY (Ver detalles) */
+.card-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.card-overlay span {
+  color: white;
+  border: 1px solid #fbbf24;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Mostrar overlay al pasar mouse (si no tocas el botón borrar) */
+.image-wrapper:hover .card-overlay {
+  opacity: 1;
+}
+
+/* INFO TEXTO */
+.card-info h3 {
+  font-size: 1rem;
+  margin-top: 10px;
+  color: #e5e5e5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score {
+  font-size: 0.85rem;
+  color: #fbbf24;
+}
+
+/* Animación de entrada suave */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

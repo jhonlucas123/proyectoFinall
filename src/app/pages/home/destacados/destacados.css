@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000;
+    overflow-x: hidden; 
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 90vh; 
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- FONDO BORROSO --- */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(20px) brightness(0.5); 
+    transform: scale(1.1); 
+    z-index: 1;
+    transition: background-image 0.5s ease-in-out; /* Suaviza cambio de fondo */
+}
+
+
+/* --- CAPA OSCURA CON GRADIENTE HASTA NEGRO --- */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Gradiente lateral y vertical más oscuro */
+    background: 
+      linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.5) 100%), /* lateral más oscuro */
+      linear-gradient(to bottom, rgba(0,0,0,0.1) 60%, rgba(20,20,20,1) 100%); /* degradado vertical más intenso */
+    
+    z-index: 2;
+}
+
+/* --- DISTRIBUCIÓN DEL CONTENIDO --- */
+.hero-content-container {
+    position: relative;
+    z-index: 3;
+    width: 95%; 
+    max-width: 1800px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    gap: 80px; 
+    
+    /* Espacio para que las flechas no toquen el contenido */
+    padding-left: 80px;  
+    padding-right: 80px;
+}
+
+/* --- SECCIÓN DE TEXTO --- */
+.hero-text-section {
+    flex: 1;
+    color: white;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    height: 100%; 
+}
+
+/* Título "Top del Mes" */
+.top-month-title {
+    font-size: 2.8rem;        
+    font-weight: 900;         
+    text-transform: uppercase;
+    letter-spacing: 2px;      
+    line-height: 1;           
+    color: #fbbf24;           
+    text-shadow: 0px 4px 10px rgba(0,0,0,0.6); 
+    margin: 0 0 20px 0;      
+    border: none;
+    text-decoration: none; 
+}
+
+/* Título del Anime (CAJA RÍGIDA) */
+.hero-title {
+    font-size: 3rem;  
+    font-weight: 800;
+    
+    /* Altura fija para evitar saltos */
+    line-height: 1.2; 
+    height: 3.6em;    
+    
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    text-decoration: none;
+    
+    display: -webkit-box;
+    -webkit-line-clamp: 3; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    
+    /* Alinea texto abajo si es corto */
+    display: flex;
+    align-items: flex-end; 
+}
+
+/* Sinopsis (CAJA RÍGIDA) */
+.hero-synopsis {
+    font-size: 1.1rem; 
+    color: #ddd;
+    margin-bottom: 40px; 
+    line-height: 1.5;
+    
+    /* Altura fija para evitar saltos */
+    height: 4.5em; 
+    
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; 
+    -webkit-box-orient: vertical;
+}
+
+/* --- BOTONES DE ACCIÓN --- */
+.btn-primary {
+    padding: 16px 40px;       
+    font-size: 1.3rem;        
+    margin-right: 20px;       
+    background: #fbbf24;      
+    color: #000000;           
+    font-weight: 800;         
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+    border: none;
+    text-decoration: none;
+    outline: none;
+    border-radius: 50px;      
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.5); 
+    transition: all 0.3s ease;
+    display: inline-block; 
+}
+
+.btn-primary:hover {
+    background: #f59e0b;      
+    transform: translateY(-3px) scale(1.05); 
+    box-shadow: 0 10px 25px rgba(251, 191, 36, 0.7); 
+}
+
+.btn-secondary {
+    padding: 16px 30px; 
+    font-size: 1.2rem;
+    background: rgba(255,255,255,0.2); 
+    color: white;
+    font-weight: bold;
+    border: none;
+    text-decoration: none;
+    outline: none;
+    border-radius: 50px; 
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: background 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* --- SECCIÓN IMAGEN (SOLUCIÓN FINAL) --- */
+.hero-poster-section {
+    flex: 0 0 auto;
+    display: block; 
+}
+
+.hero-poster-section img {
+    /* 1. DIMENSIONES FIJAS OBLIGATORIAS */
+    width: 520px;         /* Ancho fijo para todos */
+    height: 75vh;         /* Altura fija relativa a pantalla */
+    max-height: 750px;    /* Límite para pantallas muy grandes */
+    
+    /* 2. RECORTE INTELIGENTE */
+    object-fit: cover;    /* Rellena la caja recortando si sobra, SIN estirar */
+    object-position: center top; /* Prioriza mostrar la parte de arriba (caras) */
+
+    /* 3. ESTILOS VISUALES */
+    border-radius: 16px; 
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.7); 
+    transform: rotate(1.5deg); 
+    border: 3px solid rgba(255,255,255,0.15);
+    transition: all 0.5s ease; /* Transición suave si cambia la imagen */
+}
+
+/* --- FLECHAS DE NAVEGACIÓN --- */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5); 
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 2rem;
+    width: 50px;       
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;      
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.nav-arrow:hover {
+    background-color: #fbbf24;
+    color: black;
+    border-color: #fbbf24;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* RESPONSIVE (Por si se ve en laptop pequeña) */
+@media (max-width: 1366px) {
+    .hero-poster-section img {
+        width: 400px;
+        height: 65vh;
+    }
+    .hero-title { font-size: 2.5rem; height: 3.6em; }
+}

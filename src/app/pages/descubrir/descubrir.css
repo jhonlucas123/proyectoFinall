@@ -1,0 +1,252 @@
+/* CONTENEDOR PRINCIPAL */
+.discovery-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #000000; /* Negro puro */
+  color: #ffffff;
+  overflow: hidden;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TÍTULO */
+.main-title {
+  text-align: center;
+  padding-top: 20px;
+  color: #FFD700; /* Amarillo */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin-bottom: 0;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* CAROUSEL WRAPPER */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  perspective: 1000px;
+}
+
+/* ESTILOS DE CARTA GENERAL */
+.card {
+  position: absolute;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #121212;
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* === CARTA CENTRAL (ACTUAL) === */
+.center {
+  width: 85%;
+  height: 65vh;
+  z-index: 10;
+  transform: translateX(0) scale(1);
+  border: 2px solid #FFD700; /* Borde Amarillo */
+}
+
+/* Overlay de información */
+.center .info-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  /* Degradado Negro fuerte */
+  background: linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0.8) 70%, transparent 100%);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.center .info-overlay h3 {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+  color: white;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Badges (Etiquetas) */
+.center .info-overlay .badges {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.center .info-overlay .badges .badge {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.center .info-overlay .badges .score {
+  background: #FFD700;
+  color: #000;
+}
+
+.center .info-overlay .badges .type {
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+.center .info-overlay .badges .year {
+  background: #000;
+  color: #ccc;
+  border: 1px solid #333;
+}
+
+/* Sinopsis */
+.center .info-overlay .synopsis {
+  font-size: 0.85rem;
+  color: #ddd;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* === BOTONES === */
+.center .info-overlay .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Botones Laterales (Flechas) */
+.center .info-overlay .actions .btn-nav {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #FFD700;
+  background: black;
+  color: #FFD700;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.center .info-overlay .actions .btn-nav:active {
+  transform: scale(0.9);
+  background: #FFD700;
+  color: black;
+}
+
+/* Estado deshabilitado (flecha izquierda cuando no hay anterior) */
+.center .info-overlay .actions .btn-nav.disabled,
+.center .info-overlay .actions .btn-nav:disabled {
+  opacity: 0.3;
+  border-color: #555;
+  color: #555;
+  pointer-events: none;
+}
+
+/* Botón Central (Guardar) */
+.center .info-overlay .actions .btn-save {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 50px;
+  background: #FFD700; /* Fondo Amarillo */
+  color: black;        /* Texto Negro */
+  font-weight: 900;
+  font-size: 1rem;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.center .info-overlay .actions .btn-save:active {
+  transform: scale(0.95);
+}
+
+/* Enlace ver detalles */
+.center .info-overlay .link-details {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.center .info-overlay .link-details a {
+  color: #FFD700;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* === CARTAS LATERALES === */
+.side {
+  width: 85%;
+  height: 55vh;
+  z-index: 5;
+  background: #111;
+}
+
+.side .dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85); /* Muy oscuro */
+}
+
+/* Transformaciones Izquierda/Derecha */
+.left {
+  transform: translateX(-95%) scale(0.9) rotate(-5deg);
+}
+
+.right {
+  transform: translateX(95%) scale(0.9) rotate(5deg);
+}
+
+/* SPINNER AMARILLO */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-left-color: #FFD700;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* PANTALLA DE CARGA */
+.loading-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-screen p {
+  margin-top: 15px;
+  color: #FFD700;
+}

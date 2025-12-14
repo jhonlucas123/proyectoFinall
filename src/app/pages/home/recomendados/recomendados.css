@@ -1,0 +1,225 @@
+/* CONTENEDOR GENERAL */
+.recomendados-section {
+  /* 1. MARGEN NEGATIVO: */
+  /* "Subimos" esta sección 50px para que se coma el espacio vacío de la sección anterior */
+  margin-top: -50px;
+
+  /* 2. SIN PADDING SUPERIOR: */
+  padding-top: 0;
+  
+  /* Resto del padding normal */
+  padding-bottom: 40px;
+  padding-left: 20px;
+  padding-right: 20px;
+
+  /* 3. FONDO Y POSICIÓN: */
+  background: #0a0a0a; 
+  position: relative; /* Para asegurarnos que se pinte correctamente sobre lo anterior si se tocan */
+  z-index: 2;
+}
+
+/* TÍTULO */
+.section-title {
+  font-size: 2rem;
+  font-weight: bold;
+  
+  /* IMPORTANTE: Quitamos el margen de arriba por defecto del navegador */
+  margin-top: 0; 
+  margin-bottom: 25px;
+  
+  color: #ffffff;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #fbbf24;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* ===== WRAPPER PARA POSICIONAR BOTONES ===== */
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== CARRUSEL ===== */
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  
+  overflow-x: auto;
+  scroll-behavior: smooth;
+
+  /* Ocultar scrollbar táctil */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ocultar Barra de Scroll visualmente */
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+.carousel {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* TARJETA */
+.carousel li {
+  flex: 0 0 auto;
+  width: 200px;
+  text-align: center;
+  background: transparent;
+}
+
+/* IMAGEN */
+.carousel img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* TÍTULO ANIME */
+.carousel h3 {
+  font-size: 1rem;          /* Un poco más grande (antes 0.95rem) */
+  font-weight: 700;         /* Más negrita (antes 500) para que destaque */
+  margin-top: 14px;         /* Un poco más de separación con la imagen */
+  color: #ffffff;           /* Blanco puro en vez de grisáceo */
+  
+  /* === MAGIA PARA TÍTULOS LARGOS === */
+  /* Esto hace que si el título es muy largo, se corte en la 2da línea con "..." */
+  display: -webkit-box;
+  
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  /* Altura de línea y espaciado para mejor lectura */
+  line-height: 1.4;
+  
+  /* Transición suave para el cambio de color */
+  transition: color 0.3s ease;
+}
+
+.carousel a:hover h3 {
+  color: #fbbf24; 
+}
+
+/* LINK */
+.carousel a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* HOVER */
+.carousel li:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.65);
+}
+
+/* ===== BOTONES DE NAVEGACIÓN (FLECHAS) ===== */
+.nav-arrow {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s ease, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav-arrow:hover {
+  background-color: #fbbf24;
+  color: black;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+  left: -20px;
+}
+
+.next {
+  right: -20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .carousel li {
+    width: 140px;
+  }
+  .carousel img {
+    height: 210px;
+  }
+  .nav-arrow {
+      display: none;
+  }
+}
+
+.image-container {
+  position: relative;
+  display: block;
+}
+
+/* 2. El botón de añadir (+) */
+.add-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5; /* Por encima de la imagen */
+  
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  
+  /* Fondo oscuro semitransparente */
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  background-color: #fbbf24;
+  color: black;
+  transform: scale(1.1);
+}
+
+.add-btn.added {
+  background-color: #fbbf24; /* Amarillo tema */
+  color: black; 
+}

@@ -1,0 +1,59 @@
+<div class="discovery-container">
+  
+  <h2 class="main-title">Descubre tu próximo anime</h2>
+
+  <div class="carousel-wrapper" *ngIf="!isLoading && currAnime">
+
+    <div class="card side left" *ngIf="prevAnime">
+      <img [src]="prevAnime.images.jpg.large_image_url" alt="Anterior">
+      <div class="dark-overlay"></div>
+    </div>
+
+    <div class="card center">
+      <img [src]="currAnime.images.jpg.large_image_url" alt="Actual">
+      
+      <div class="info-overlay">
+        <h3>{{ currAnime.title }}</h3>
+        
+        <div class="badges">
+          <span class="badge score">★ {{ currAnime.score || '-' }}</span>
+          <span class="badge type">{{ currAnime.type }}</span>
+          <span class="badge year">{{ currAnime.year || '??' }}</span>
+        </div>
+
+        <p class="synopsis">{{ currAnime.synopsis | slice:0:80 }}...</p>
+
+        <div class="actions">
+          
+          <button class="btn-nav" (click)="goBack()" [disabled]="!prevAnime" [class.disabled]="!prevAnime">
+            <span>&#10094;</span> </button>
+
+          <button class="btn-save" (click)="saveAnime()">
+            <span>♥</span> Guardar
+          </button>
+
+          <button class="btn-nav" (click)="goNext()">
+             <span>&#10095;</span> </button>
+
+        </div>
+
+        <div class="link-details">
+          <a [routerLink]="['/detalle', currAnime.mal_id]">Ver detalles completos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card side right">
+      <img *ngIf="nextAnime" [src]="nextAnime.images.jpg.large_image_url" alt="Siguiente">
+      <div class="dark-overlay"></div>
+      <div *ngIf="!nextAnime" class="spinner"></div>
+    </div>
+
+  </div>
+
+  <div class="loading-screen" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+</div>

@@ -1,0 +1,53 @@
+<div class="search-container">
+  
+  <h1 class="search-header">
+    Resultados para: <span class="highlight">"{{ busquedaActual }}"</span>
+  </h1>
+
+  <div *ngIf="loading" class="loader-container">
+    <div class="spinner"></div>
+    <p>Buscando animes...</p>
+  </div>
+
+  <div *ngIf="!loading && animesEncontrados.length > 0" class="anime-grid">
+    
+    <a 
+      *ngFor="let anime of animesEncontrados" 
+      [routerLink]="['/detalle', anime.mal_id]" 
+      class="anime-card"
+    >
+      <div class="card-image">
+        <img [src]="anime.images.jpg.large_image_url" [alt]="anime.title">
+        
+        <div class="card-score" *ngIf="anime.score">
+          ⭐ {{ anime.score }}
+        </div>
+
+        <button 
+          class="card-fav-btn" 
+          [class.is-favorite]="services.isAnimeInList(anime.mal_id)"
+          (click)="toggleFavoriteFromCard(anime, $event)"
+          title="{{ services.isAnimeInList(anime.mal_id) ? 'Quitar de Mi Lista' : 'Añadir a Mi Lista' }}"
+        >
+          <span>{{ services.isAnimeInList(anime.mal_id) ? '−' : '+' }}</span>
+        </button>
+        
+        <div class="card-overlay">
+          <span>Ver detalles</span>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <h3>{{ anime.title }}</h3>
+        <p>{{ anime.year || 'Año N/D' }} • {{ anime.type }}</p>
+      </div>
+    </a>
+
+  </div>
+
+  <div *ngIf="!loading && animesEncontrados.length === 0" class="no-results">
+    <p> No encontramos animes con ese nombre.</p>
+    <small>Intenta probar con otro título.</small>
+  </div>
+
+</div>

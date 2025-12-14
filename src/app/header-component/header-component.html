@@ -1,0 +1,49 @@
+<header class="glass-header">
+  <nav class="navbar">
+
+    <div class="nav-left">
+      <ul class="nav-links">
+        <li>
+            <a routerLink="/home" routerLinkActive="active">Inicio</a>
+        </li>
+        <li>
+            <a routerLink="/MiLista" routerLinkActive="active">Mi Lista</a>
+        </li>
+        <li>
+            <a routerLink="/buscador-avanzado" routerLinkActive="active">Buscador</a>
+        </li>
+        <li>
+            <a routerLink="/Descubrir" routerLinkActive="active">Descubrir</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="logo-container">
+      <a routerLink="/home">
+        <img src="assets/iconoamarillo.png" alt="Logo" class="logo-img" />
+      </a>
+      <div class="logo-glow"></div>
+    </div>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text"
+               placeholder="Buscar anime..."
+               #searchInput
+               (input)="onSearchChange(searchInput.value)"
+               (keyup.enter)="buscarInput(searchInput.value)">
+
+        <button (click)="buscarInput(searchInput.value)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+      <img src="assets/kiiro.png" alt="Kiiro" class="brand-name-img" style="margin-left: 15px; height: 30px; /* Ajusta la altura según necesites */">
+
+    </div>
+
+  </nav>
+</header>

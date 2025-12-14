@@ -1,0 +1,349 @@
+.anime-detail {
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* HERO */
+.detail-hero {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+}
+
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.6);
+  transform: scale(1.1);
+}
+
+.detail-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.4)
+  );
+}
+
+.detail-hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 80px;
+  height: 100%;
+  z-index: 2;
+}
+
+.detail-poster {
+  width: 280px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.detail-info h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.detail-info h2 {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-bottom: 16px;
+}
+
+/* META */
+.detail-meta {
+  display: flex;
+  gap: 16px;
+  margin: 12px 0;
+  font-weight: bold;
+  color: #fbbf24;
+}
+
+.detail-genres {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.detail-genres span {
+  background: rgba(255,255,255,0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* BUTTONS */
+.detail-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 16px;
+}
+
+.btn-primary {
+  background: #fbbf24;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* CONTENT */
+.detail-content {
+  padding: 60px 80px;
+  background: #0f0f0f;
+}
+
+.detail-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.detail-content p {
+  max-width: 900px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* GRID */
+.detail-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.detail-grid div {
+  background: #1a1a1a;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+/* LOADER */
+.detail-loader {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255,255,255,0.2);
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   SECCIÓN EPISODIOS Y PESTAÑAS (CORREGIDO)
+   ========================================= */
+
+.episodes-container {
+  margin-top: 40px; 
+  /* Esta es la ÚNICA línea superior que queda */
+  border-top: 1px solid rgba(255,255,255,0.1); 
+  padding-top: 20px; 
+}
+
+/* Contenedor de Pestañas: SIN BORDES NI MÁRGENES EXTRA */
+.tabs-container {
+  margin-top: 0; 
+  border-top: none; 
+}
+
+/* Cabecera de los botones */
+.tabs-header {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1); 
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #a0aec0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 10px 5px; 
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.tab-btn:hover {
+  color: #fff;
+}
+
+/* Estado Activo */
+.tab-btn.active {
+  color: #fbbf24;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #fbbf24;
+  border-radius: 3px 3px 0 0;
+}
+
+.count {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+/* LISTAS DE EPISODIOS */
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.episode-item {
+  display: flex;
+  align-items: center;
+  background-color: #161616;
+  padding: 16px 20px;
+  border-radius: 8px;
+  transition: transform 0.2s, background-color 0.2s;
+  cursor: default;
+}
+
+.episode-item:hover {
+  background-color: #1f1f1f;
+  transform: translateX(5px);
+}
+
+.ep-number {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #64748b;
+  min-width: 50px;
+}
+
+.ep-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ep-title {
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.ep-romanji {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* --- ESTILOS DE RESEÑAS --- */
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-card {
+  background-color: #161616;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #222;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fbbf24;
+}
+
+.username {
+  color: #fff;
+  font-weight: bold;
+}
+
+.review-score {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.review-body p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-height: 150px; 
+  overflow-y: auto; 
+  margin: 0;
+}
+
+.review-body p::-webkit-scrollbar {
+  width: 6px;
+}
+.review-body p::-webkit-scrollbar-thumb {
+  background-color: #333;
+  border-radius: 4px;
+}
+
+.review-date {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: right;
+}
+
+.no-data {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+}

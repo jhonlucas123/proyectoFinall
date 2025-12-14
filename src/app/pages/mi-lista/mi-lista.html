@@ -1,0 +1,33 @@
+<div class="milista-container">
+  <h2 class="page-title">Mi Lista Personal</h2>
+
+  <div *ngIf="savedAnimes.length === 0" class="empty-state">
+    <p> No has guardado ningún anime todavía.</p>
+    <a routerLink="/" class="btn-explore">Ir a Explorar</a>
+  </div>
+
+  <div class="anime-grid" *ngIf="savedAnimes.length > 0">
+    
+    <div *ngFor="let anime of savedAnimes" class="anime-card fade-in">
+      
+      <div class="image-wrapper">
+        <img [src]="anime.images.jpg.large_image_url" [alt]="anime.title">
+        
+        <button class="btn-remove" (click)="removeItem(anime)" title="Quitar de mi lista">
+          ✕
+        </button>
+        
+        <a [routerLink]="['/detalle', anime.mal_id]" class="card-overlay">
+           <span>Ver Detalles</span>
+        </a>
+      </div>
+
+      <div class="card-info">
+        <h3>{{ anime.title }}</h3>
+        <span class="score" *ngIf="anime.score">★ {{ anime.score }}</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>

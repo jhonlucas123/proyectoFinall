@@ -1,0 +1,93 @@
+<div class="advanced-search-container">
+
+  <div class="filters-panel">
+    
+    <div class="form-group full-width">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" placeholder="Ej: Naruto, One Piece..." [(ngModel)]="nombre">
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" [(ngModel)]="tipo">
+          <option *ngFor="let op of tiposOptions" [value]="op.value">{{ op.label }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="estado">Estado</label>
+        <select id="estado" [(ngModel)]="estado">
+          <option *ngFor="let op of estadosOptions" [value]="op.value">{{ op.label }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="clasificacion">Clasificación</label>
+        <select id="clasificacion" [(ngModel)]="clasificacion">
+          <option *ngFor="let op of clasificacionesOptions" [value]="op.value">{{ op.label }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fechaInicio">Fecha inicio</label>
+        <input type="date" id="fechaInicio" [(ngModel)]="fechaInicio">
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="fechaFin">Fecha fin</label>
+        <input type="date" id="fechaFin" [(ngModel)]="fechaFin">
+      </div>
+      <div class="form-group">
+        <label for="ordenarPor">Ordenar por</label>
+        <select id="ordenarPor" [(ngModel)]="ordenarPor">
+          <option *ngFor="let op of ordenarPorOptions" [value]="op.value">{{ op.label }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="direccion">Dirección</label>
+        <select id="direccion" [(ngModel)]="direccion">
+          <option *ngFor="let op of direccionOptions" [value]="op.value">{{ op.label }}</option>
+        </select>
+      </div>
+       <div class="form-group empty-cell"></div>
+    </div>
+
+    <div class="buttons-row">
+      <button class="btn-search" (click)="buscar()">Buscar</button>
+      <button class="btn-clear" (click)="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+
+  </div>
+
+  <div class="results-panel">
+    <h3>RESULTADOS</h3>
+    
+    <p *ngIf="!busquedaRealizada && !loading" class="initial-message">
+      Ajusta los filtros y presiona "Buscar".
+    </p>
+    
+    <div *ngIf="loading" class="loader-container">
+        <div class="spinner"></div>
+        <p>Buscando...</p>
+    </div>
+
+    <p *ngIf="busquedaRealizada && !loading && animesEncontrados.length === 0" class="no-results-message">
+        No se encontraron animes con esos criterios.
+    </p>
+
+    <div class="anime-grid" *ngIf="!loading && animesEncontrados.length > 0">
+      <a *ngFor="let anime of animesEncontrados" [routerLink]="['/detalle', anime.mal_id]" class="anime-card">
+        <div class="card-image">
+          <img [src]="anime.images.jpg.large_image_url" [alt]="anime.title">
+          <div class="card-score" *ngIf="anime.score">⭐ {{ anime.score }}</div>
+        </div>
+        <div class="card-info">
+          <h3>{{ anime.title }}</h3>
+          <p>{{ anime.year || 'Año N/D' }} • {{ anime.type }}</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</div>

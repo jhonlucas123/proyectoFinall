@@ -1,0 +1,145 @@
+<div class="anime-detail" *ngIf="anime">
+
+  <!-- HERO -->
+  <div class="detail-hero">
+    <div class="detail-backdrop" [style.backgroundImage]="'url(' + anime.images.jpg.large_image_url + ')'"></div>
+
+    <div class="detail-overlay"></div>
+
+    <div class="detail-hero-content">
+      <img class="detail-poster" [src]="anime.images.jpg.large_image_url" [alt]="anime.title" />
+
+      <div class="detail-info">
+        <h1>{{ anime.title }}</h1>
+        <h2 *ngIf="anime.title_english">{{ anime.title_english }}</h2>
+
+
+        <div class="detail-genres">
+          <span *ngFor="let genre of anime.genres">
+            {{ genre.name }}
+          </span>
+        </div>
+
+        <div class="detail-buttons">
+          <a [href]="anime.url" target="_blank" class="btn-primary">
+            Ver en MyAnimeList
+          </a>
+
+          <button class="btn-secondary" (click)="toggleFavorite()" [class.active]="isFavorite">
+            {{ isFavorite ? '- Quitar de lista' : '+ Mi Lista' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-content">
+    <h3>Sinopsis</h3>
+    <p>{{ anime.synopsis }}</p>
+
+    <div class="detail-grid">
+      <div>
+        <strong>Tipo:</strong> {{ anime.type }}
+      </div>
+      <div>
+        <strong>Estado:</strong> {{ anime.status }}
+      </div>
+      <div>
+        <strong>Estudio:</strong>
+        {{ anime.studios?.[0]?.name || '—' }}
+      </div>
+      <div>
+        <strong>Fuente:</strong> {{ anime.source }}
+      </div>
+      <div>
+        <strong>Clasificación:</strong> {{ anime.rating }}
+      </div>
+      <div>
+        <strong>Popularidad:</strong> #{{ anime.popularity }}
+      </div>
+    </div>
+    <div class="episodes-container">
+      
+
+      <div class="tabs-container">
+
+        <div class="tabs-header">
+          <button class="tab-btn" [class.active]="activeTab === 'episodes'" (click)="switchTab('episodes')">
+            Episodios <span class="count" *ngIf="episodes.length">({{ episodes.length }})</span>
+          </button>
+
+          <button class="tab-btn" [class.active]="activeTab === 'reviews'" (click)="switchTab('reviews')">
+            Reseñas <span class="count" *ngIf="reviews.length">({{ reviews.length }})</span>
+          </button>
+        </div>
+
+        <div class="tab-content" *ngIf="activeTab === 'episodes'">
+
+          <div class="episode-list" *ngIf="episodes.length > 0">
+            <div class="episode-item" *ngFor="let ep of episodes">
+              <div class="ep-number">#{{ ep.mal_id }}</div>
+              <div class="ep-info">
+                <span class="ep-title">{{ ep.title }}</span>
+                <span class="ep-romanji" *ngIf="ep.title_romanji && ep.title_romanji !== ep.title">
+                  {{ ep.title_romanji }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="no-data" *ngIf="episodes.length === 0">
+            <p>No hay información de episodios.</p>
+          </div>
+        </div>
+
+        <div class="tab-content" *ngIf="activeTab === 'reviews'">
+
+          <div class="reviews-list" *ngIf="reviews.length > 0">
+            <div class="review-card" *ngFor="let rev of reviews">
+
+              <div class="review-header">
+                <div class="user-info">
+                  <img [src]="rev.user.images.jpg.image_url" alt="Avatar" class="user-avatar">
+                  <span class="username">{{ rev.user.username }}</span>
+                </div>
+                <div class="review-score">
+                  ⭐ {{ rev.score }}
+                </div>
+              </div>
+
+              <div class="review-body">
+                <p>{{ rev.review }}</p>
+              </div>
+
+              <div class="review-date">
+                {{ rev.date | date:'mediumDate' }}
+              </div>
+
+            </div>
+          </div>
+
+          <div class="no-data" *ngIf="reviews.length === 0">
+            <p>No hay reseñas todavía.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="no-episodes" *ngIf="episodesLoaded && episodes.length === 0">
+        <p>No hay episodios disponibles o aún no han sido emitidos.</p>
+      </div>
+
+      <div class="episodes-loading" *ngIf="!episodesLoaded">
+        <p>Cargando episodios...</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div *ngIf="!anime" class="detail-loader">
+  <div class="spinner"></div>
+  <p>Cargando datos...</p>
+</div>
